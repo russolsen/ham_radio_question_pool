@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<!-- last update 7/30/2026 at 8:08am -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extra Class Question Pool 2024-2028</title>
+    <script>
+        // Apply saved theme (or OS preference) before render to avoid a flash
+        (function () {
+            let theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) {}
+            if (!theme) {
+                theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <style>
+        :root {
+            --bg: #f5f5f5;
+            --text: #333;
+            --heading: #2c3e50;
+            --card-bg: white;
+            --accent: #3498db;
+            --accent-hover: #2980b9;
+            --answer-bg: #e8f6e8;
+            --answer-accent: #27ae60;
+            --visited-bg: #fff3cd;
+            --visited-border: #ffc107;
+            --muted: #666;
+            --shadow: rgba(0,0,0,0.1);
+            --shadow-hover: rgba(0,0,0,0.15);
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #121417;
+            --text: #d8dadd;
+            --heading: #e6e8eb;
+            --card-bg: #1e2227;
+            --accent: #5dade2;
+            --accent-hover: #3498db;
+            --answer-bg: #1d3324;
+            --answer-accent: #4cd07d;
+            --visited-bg: #3a3215;
+            --visited-border: #d4a017;
+            --muted: #9aa0a6;
+            --shadow: rgba(0,0,0,0.4);
+            --shadow-hover: rgba(0,0,0,0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--heading);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        .question-block {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px var(--shadow);
+            scroll-margin-top: 20px;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 4px 8px var(--shadow-hover);
+        }
+
+        .question-id {
+            font-weight: bold;
+            color: var(--accent);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .question-id:hover {
+            text-decoration: underline;
+        }
+
+        .question-id a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .question-id a:hover {
+            text-decoration: underline;
+        }
+
+        .question-text {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--heading);
+        }
+
+        .answer {
+            background: var(--answer-bg);
+            border-left: 4px solid var(--answer-accent);
+            padding: 12px 15px;
+            margin-top: 15px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .answer-label {
+            font-weight: bold;
+            color: var(--answer-accent);
+            margin-right: 8px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .back-to-top:hover {
+            background: var(--accent-hover);
+        }
+
+        .last-visited {
+            background: var(--visited-bg);
+            border: 2px solid var(--visited-border);
+        }
+
+        #loading {
+            text-align: center;
+            padding: 50px;
+            font-size: 1.2rem;
+            color: var(--muted);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            background: var(--card-bg);
+            color: var(--text);
+            border: 1px solid var(--muted);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            box-shadow: 0 2px 6px var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+            }
+
+            .question-block {
+                padding: 15px;
+            }
+
+            .question-id {
+                font-size: 1rem;
+            }
+
+            .question-text {
+                font-size: 0.95rem;
+            }
+
+            .answer {
+                padding: 10px 12px;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Extra Class Question Pool 2024-2028</h1>
+    <div id="content">
+        <div id="loading">Loading questions...</div>
+    </div>
+    <button class="back-to-top" id="backToTop" title="Back to top">&uarr;</button>
+    <button class="theme-toggle" id="themeToggle" title="Toggle dark/light mode" aria-label="Toggle dark/light mode"></button>
+
+    <script>
+        const STORAGE_KEY = 'extra-2024-2028-last-question';
+        const CACHE_KEY = 'extra-2024-2028-questions-cache';
+
+        async function loadQuestions() {
+            let questions = null;
+
+            // Try to load from localStorage cache first
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (cached) {
+                try {
+                    questions = JSON.parse(cached);
+                    console.log('Loaded from cache');
+                } catch (e) {
+                    console.log('Cache parse error, will fetch fresh');
+                }
+            }
+
+            // If not cached, fetch from JSON file and cache it
+            if (!questions) {
+                try {
+                    const response = await fetch('extra-2024-2028.json');
+                    questions = await response.json();
+                    // Store in localStorage for offline use and faster loading
+                    try {
+                        localStorage.setItem(CACHE_KEY, JSON.stringify(questions));
+                        console.log('Cached questions to localStorage');
+                    } catch (e) {
+                        console.log('Could not cache to localStorage:', e);
+                    }
+                } catch (error) {
+                    document.getElementById('content').innerHTML =
+                        '<p style="color: red; text-align: center;">Error loading questions. Make sure extra-2024-2028.json is in the same directory, or visit the page online first to cache it.</p>';
+                    console.error('Error loading questions:', error);
+                    return;
+                }
+            }
+
+            renderQuestions(questions);
+
+            // Scroll to last visited question
+            const lastQuestion = localStorage.getItem(STORAGE_KEY);
+            if (lastQuestion) {
+                const element = document.getElementById(lastQuestion);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                    element.classList.add('last-visited');
+                }
+            }
+
+            // Also handle hash in URL for direct bookmarks
+            if (window.location.hash) {
+                const hashElement = document.getElementById(window.location.hash.slice(1));
+                if (hashElement) {
+                    setTimeout(() => {
+                        hashElement.scrollIntoView({ behavior: 'smooth' });
+                    }, 100);
+                }
+            }
+        }
+
+        function renderQuestions(questions) {
+            const content = document.getElementById('content');
+            content.innerHTML = '';
+
+            questions.forEach(q => {
+                const block = document.createElement('div');
+                block.className = 'question-block';
+                block.id = q.id;
+
+                const correctAnswer = q.answers[q.correct];
+
+                block.innerHTML = `
+                    <div class="question-id">
+                        <a href="#${q.id}">${q.id}</a>
+                    </div>
+                    <div class="question-text">${escapeHtml(q.question)}</div>
+                    <div class="answer">
+                        <span class="answer-label">${q.correct_letter}.</span>
+                        ${escapeHtml(correctAnswer)}
+                    </div>
+                `;
+
+                // Save to localStorage when clicked
+                block.addEventListener('click', () => {
+                    localStorage.setItem(STORAGE_KEY, q.id);
+                    // Remove highlight from previous
+                    document.querySelectorAll('.last-visited').forEach(el => {
+                        el.classList.remove('last-visited');
+                    });
+                });
+
+                content.appendChild(block);
+            });
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Dark/light mode toggle
+        const themeToggleBtn = document.getElementById('themeToggle');
+
+        function updateThemeToggle() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            themeToggleBtn.textContent = isDark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const theme = isDark ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', theme);
+            try { localStorage.setItem('theme', theme); } catch (e) {}
+            updateThemeToggle();
+        });
+
+        updateThemeToggle();
+
+        // Load questions on page load
+        loadQuestions();
+    </script>
+</body>
+</html>
