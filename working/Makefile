@@ -1,4 +1,4 @@
-SUBDIRS := technician-2026-2030 general-2023-2027 extra-2024-2028
+SUBDIRS := technician-2026-2030 general-2023-2027 general-2027-2031 extra-2024-2028
 
 
 default:
